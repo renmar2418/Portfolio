@@ -28,3 +28,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Root-level ignores
+/server/venv
+/server/.env
