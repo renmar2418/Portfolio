@@ -170,6 +170,11 @@ export default function AIBuddy() {
 
       setIsLoading(false);
       setIsShimmer(false);
+
+      if (!response.ok) {
+        throw new Error(`Server returned status code ${response.status}`);
+      }
+
       setTitleText("response from renmar's assistant:");
 
       const reader = response.body.getReader();
@@ -188,7 +193,13 @@ export default function AIBuddy() {
       console.error(err);
       setIsLoading(false);
       setIsShimmer(false);
-      setChatResponse("⚠️ Could not connect to the local AI backend server. Make sure the backend Flask app is running at port 8080.");
+      setIsBusy(false);
+      
+      if (import.meta.env.PROD) {
+        setChatResponse(`⚠️ **Production Connection Error**: Could not connect to the live AI backend.\n\n*   **Reason**: ${err.message}\n*   **Solution**: Make sure you have deployed your Flask backend to Render and replaced the placeholder URL in [AIBuddy.jsx](file:///D:/PROJECTS%20NI%20RENMAURRRRRRRRRRRRRRRR/Side%20projects/High%20Interest/Portfolio%20ni%20renmar%20-%20Updated%20with%20backend%20and%20Gemini%20AI%20Integration/src/components/AIBuddy.jsx) with your live URL.`);
+      } else {
+        setChatResponse(`⚠️ **Local Server Error**: Could not connect to the local AI backend.\n\n*   **Reason**: ${err.message}\n*   **Solution**: Make sure your local Python server is running at \`http://localhost:8080\` using the command: \`python server/app.py\`.`);
+      }
     }
 
     setIsBusy(false);
