@@ -159,7 +159,7 @@ export default function AIBuddy() {
 
     try {
       const backendUrl = import.meta.env.PROD
-        ? "https://renmar-api.onrender.com/api/chat" // Render production URL (swap with your Render URL when live!)
+        ? "https://portfolio-backend-plsj.onrender.com/api/chat" // Your live Render API URL
         : "http://localhost:8080/api/chat";          // Local dev server URL
 
       const response = await fetch(backendUrl, {
