@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import AIBuddy from './components/AIBuddy'
 
 function App() {
   const [theme, setTheme] = useState('dark');
@@ -8,45 +9,70 @@ function App() {
   
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCerts, setShowAllCerts] = useState(false);
+  const [activeCardIndex, setActiveCardIndex] = useState(1); // 3D Project Deck index (0, 1, or 2)
+
+  const getDeckCardClass = (idx) => {
+    const diff = (idx - activeCardIndex + 3) % 3;
+    if (diff === 0) return 'is-center';
+    if (diff === 1) return 'is-right';
+    return 'is-left';
+  };
 
   // --- DATA NG PROJECTS ---
   const projectsList = [
-    { title: "Group Resume Website", desc: "Html", link: "https://gombioresume.netlify.app/", pill: "View Html Resume" },
-    { title: "Group Resume HTML/CSS", desc: "Html and CSS", link: "https://resume-website-htmlwithcss.netlify.app/", pill: "View HTML with CSS Resume" },
-    { title: "HTML Student Info Form", desc: "Html", link: "https://student-information-form-html1.netlify.app/", pill: "View Registratin Form" },
-    { title: "Registration Form with Validation", desc: "Html, Css, and Javascript", link: "https://gmbsstudentinformationform.netlify.app/", pill: "View Registration Form with Validation" },
-    { title: "JQuery Revised Form Validation", desc: "JQuery", link: "https://studentvalidationwithjquery.netlify.app/", pill: "View JQuery Validation" },
-    { title: "Practical Output in JavaScript! Game 1", desc: "Simple Memory Game", link: "https://simplememorygame4evry1.netlify.app/", pill: "View Game" },
-    { title: "Practical Output in JavaScript! Game 2", desc: "Code Bingo", link: "https://codebingo.netlify.app/", pill: "View Game" },
-    { title: "Dynamic Quiz App (JQuery)", desc: "JQuery", link: "https://socratesmark.xyz/present/itelect/dynamic-quiz-app/", pill: "View Quiz" },
-    { title: "PHP Individual activity", desc: "PHP Contact Form", link: "https://renmar-projects.infinityfreeapp.com/?i=1", pill: "View Contact Form" },
-    { title: "E-Portfolio Website", desc: "React & Vite Personal Site", link: "#", pill: "View Source" }
-
+    { title: "AI-Powered Bento Portfolio", desc: "Interactive developer portfolio using custom HSL layout, circular View Transition switching, and 3D card layout.", link: "#", pill: "React + Vite" },
+    { title: "Streaming LLM API Backend", desc: "Lightweight Python service integrating Llama-3 text stream completions chunk-by-chunk to the React app overlay.", link: "#", pill: "Python + Flask + Groq" },
+    { title: "Dynamic Quiz Application", desc: "Sleek student quiz system displaying questions dynamically with timing features and custom layout scoring.", link: "https://socratesmark.xyz/present/itelect/dynamic-quiz-app/", pill: "JQuery + CSS" },
+    { title: "JavaScript Memory Game", desc: "Interactive game engine focusing on state tracking and rapid card flips using vanilla JS animations.", link: "https://simplememorygame4evry1.netlify.app/", pill: "JavaScript" }
   ];
 
   // --- DATA NG CERTIFICATIONS ---
   const certsList = [
-    { title: "Hour of Code Campaign", org: "AI Asean Ready/Asean Foundation", link: "https://drive.google.com/file/d/1TI64w2X7g7KQmxO4RJ4KDIfz7TC2w_Yz/view?usp=sharing" },
-    { title: "The Hour of A.I", org: "Studio Code Org", link: "https://studio.code.org/print_certificates/eyJuYW1lIjoiUmVubWFyIEdvbWJpbyIsImNvdXJzZSI6ImRhbmNlLWFpLTIwMjMiLCJkb25vciI6bnVsbH0" },
     { title: "Javascript For Beginners", org: "SimpliLearn", link: "https://certificates.simplicdn.net/share/9578402_92779661765614011854.pdf" },
     { title: "Introduction in CSS", org: "SimpliLearn", link: "https://certificates.simplicdn.net/share/9296171_92779661761996689273.pdf"},
     { title: "Introduction to HTML", org: "SimpliLearn", link: "https://certificates.simplicdn.net/share/9287550_92779661761902137280.pdf" }
-    
   ];
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'dark') {
-      document.body.style.backgroundColor = '#050505';
-      document.body.style.color = '#ffffff';
-    } else {
-      document.body.style.backgroundColor = '#f3f4f6';
-      document.body.style.color = '#1f2937';
-    }
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const toggleTheme = (ev) => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    const transitionSupported = document.startViewTransition !== undefined;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!transitionSupported || prefersReducedMotion) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const x = ev.clientX ?? window.innerWidth / 2;
+    const y = ev.clientY ?? window.innerHeight / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      setTheme(nextTheme);
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 500,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
   };
 
   // Helper para isara ang modals
@@ -57,6 +83,10 @@ function App() {
 
   return (
     <div className="container">
+      {/* --- Page-wide halftone backdrop --- */}
+      <div aria-hidden="true" className="halftone-bg">
+        <div className="halftone-wide"></div>
+      </div>
       
       {/* --- SWITCH BUTTON --- */}
       <div className="theme-toggle-wrapper" style={{ position: 'absolute', top: '55px', right: '20px', zIndex: 9999, cursor: 'pointer' }}>
@@ -73,7 +103,18 @@ function App() {
 
       {/* --- HEADER SECTION --- */}
       <div className="header-section">
-        <img src={isHovered ? "/pic-hover.jpg" : (theme === 'dark' ? "/pic-normal.jpg" : "/pic-normal.jpg")} alt="Renmar Profile" className="profile-pic" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} style={{ transition: 'all 0.1s ease', transform: isHovered ? 'scale(1.05)' : 'scale(1)' }} />
+        <div className="profile-pic-container">
+          <img 
+            src={isHovered ? "/pic-hover.jpg" : "/pic-normal.jpg"} 
+            alt="Renmar Profile" 
+            className="profile-pic" 
+            draggable="false"
+            onMouseEnter={() => setIsHovered(true)} 
+            onMouseLeave={() => setIsHovered(false)} 
+            style={{ transition: 'all 0.1s ease', transform: isHovered ? 'scale(1.05)' : 'scale(1)' }} 
+          />
+          <div aria-hidden="true" className="halftone-white mask-up pointer-events-none absolute inset-x-0 bottom-0 h-full"></div>
+        </div>
         <div className="profile-info">
           {/* Hanapin ang Line 106 sa App.jsx at ganito dapat ang maging itsura: */}
 
@@ -91,6 +132,10 @@ function App() {
             </svg>
           </h1>
           <p className="role-text">BSIT Student | Aspiring Full-Stack Developer and Cloud Engineer</p>
+          <div className="presence-widget" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '15px', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--subtext-color)' }}>
+            <span className="pulse-dot" style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block', boxShadow: '0 0 8px #22c55e' }}></span>
+            <span>1 developer viewing this portfolio now</span>
+          </div>
           <div className="action-buttons">
             
             <button className="btn">✉ Send Email</button>
@@ -160,17 +205,41 @@ function App() {
                </span>
             </div>
 
-            <div className="projects-grid">
-              {/* Always show ONLY 2 items here */}
-              {projectsList.slice(0, 2).map((project, index) => (
-                  <a href={project.link} className="project-card" key={index} target="_blank">
+            <div className="deck">
+              {projectsList.slice(0, 3).map((project, index) => {
+                const cardClass = getDeckCardClass(index);
+                return (
+                  <div
+                    key={index}
+                    className={`deck-card ${cardClass}`}
+                    onClick={() => {
+                      if (cardClass !== 'is-center') {
+                        setActiveCardIndex(index);
+                      }
+                    }}
+                  >
                     <div>
-                      <div className="project-title">{project.title}</div>
-                      <div className="project-desc">{project.desc}</div>
+                      <div className="project-title" style={{ fontSize: '1.1rem', fontWeight: 'bold' }}>{project.title}</div>
+                      <div className="project-desc" style={{ marginTop: '5px', fontSize: '0.85rem' }}>{project.desc}</div>
                     </div>
-                    <div className="project-pill">{project.pill}</div>
-                  </a>
-              ))}
+                    {cardClass === 'is-center' ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-pill"
+                        style={{ display: 'inline-block', marginTop: '15px', textDecoration: 'none' }}
+                      >
+                        {project.pill}
+                      </a>
+                    ) : (
+                      <div className="project-pill" style={{ display: 'inline-block', marginTop: '15px', opacity: 0.5 }}>
+                        {project.pill}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -200,41 +269,27 @@ function App() {
                    <p>{cert.org}</p>
                 </a>
             ))}
-          </div>{/* --- NEW BENTO GRID: EMAIL & REFERENCE --- */}
-          <div className="unified-grid" style={{marginTop:'2px'}}>
             
-            {/* BOX 1: EMAIL (Clickable) */}
-            <a href="mailto:renmar@email.com" className="unified-card">
-              <div style={{display:'flex', alignItems:'center', gap:'10px', marginBottom:'10px'}}>
-                <h3 style={{margin:0, fontSize:'1.4rem'}}></h3>
-                <h3 style={{margin:0, fontSize:'1.2rem'}}>
-                  <svg width="30" height="19" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                 </svg>
-                  &nbsp;Email Me</h3>
-              </div>
-              <p style={{margin:'0 0 15px 0', fontSize:'0.85rem', color:'var(--text-color)', lineHeight:'1.4'}}>
-                Open for collaborations and work opportunities.
-              </p>
-              <div style={{fontWeight:'700', fontSize:'0.95rem', wordBreak:'break-all'}}>
-                gomborenmar998@gmail.com
-              </div>
-            </a>
-
-            {/* BOX 2: REFERENCE */}
-            <div className="unified-card">
-               <h3 style={{margin:'0 0 15px 0', fontSize:'1.2rem'}}>👥 Reference</h3>
-               
-               {/* Reference Person */}
-               <div className="ref-row">
-                 <div style={{fontWeight:'700', fontSize:'0.95rem'}}>Bryl Lim</div>
-                 <div style={{fontSize:'0.8rem', color:'var(--subtext-color)'}}>Software Engineer \ Content Creator</div>
-                 <div href="https://bryllim.com/"style={{fontSize:'0.8rem', color:'var(--subtext-color)'}}>bryllim@gmail.com</div>
-                 
-               </div>
-
+            {/* --- NEW BENTO GRID: EMAIL (Full Width Row) --- */}
+            <div className="unified-grid" style={{marginTop:'2px', gridTemplateColumns: '1fr'}}>
+              
+              {/* BOX 1: EMAIL (Clickable) */}
+              <a href="mailto:gomborenmar998@gmail.com" className="unified-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+                <div style={{display:'flex', alignItems:'center', gap:'10px', marginBottom:'10px', justifyContent: 'center'}}>
+                  <h3 style={{margin:0, fontSize:'1.2rem'}}>
+                    <svg width="30" height="19" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    &nbsp;Email Me</h3>
+                </div>
+                <p style={{margin:'0 0 15px 0', fontSize:'0.85rem', color:'var(--text-color)', lineHeight:'1.4'}}>
+                  Open for collaborations and work opportunities.
+                </p>
+                <div style={{fontWeight:'700', fontSize:'0.95rem', wordBreak:'break-all'}}>
+                  gomborenmar998@gmail.com
+                </div>
+              </a>
             </div>
-
           </div>
           
         </div>
@@ -256,18 +311,6 @@ function App() {
               <div className="timeline-item">
                 <div className="timeline-dot"></div>
                 <div className="timeline-content"><h4>TVL - ICT Strand</h4><p>Kasiglahan Senior High School, Montalban</p></div><span className="year-badge">2024</span>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-dot"></div>
-                <div className="timeline-content"><h4>Junior High School</h4><p>San Isidro National High School, Montalban</p></div><span className="year-badge">2022</span>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-dot"></div>
-                <div className="timeline-content"><h4>Elementary Education</h4><p>San Isidro Elementary School, Montalban</p></div><span className="year-badge">2018</span>
-              </div>
-              <div className="timeline-item">
-                <div className="timeline-dot"></div>
-                <div className="timeline-content"><h4>Preschool</h4><p>Salmon Day Care Center, Caloocan</p></div><span className="year-badge">2012</span>
               </div>
               
             </div>
@@ -381,6 +424,7 @@ function App() {
         <p>&copy; {new Date().getFullYear()} Renmar Gombio. All Rights Reserved.</p>
         
       </footer>
+      <AIBuddy />
     </div>
   )
 }

@@ -1,22 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@font-face {
+  font-family: 'Geist Pixel';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-pixel-font@main/fonts/webfonts/GeistPixel-Square.woff2') format('woff2');
+  font-display: swap;
+}
+
 /* =========================================
    1. VARIABLES & THEME COLORS
    ========================================= */
 :root {
-  --bg-color: #f3f4f6;
-  --text-color: #1f2937;
+  --bg-color: #fafafa;
+  --text-color: #0a0a0a;
   --card-bg: #ffffff;
-  --card-border: #e5e7eb;
-  --subtext-color: #6b7280;
-  --accent-color: #2563eb;
+  --card-border: #e9e9e9;
+  --subtext-color: #737373;
+  --accent-color: #0a0a0a;
+  --font-pixel: 'Geist Pixel', 'Geist Mono', monospace;
+  --font-mono: 'Geist Mono', monospace;
+  --font-serif: 'Source Serif 4', Georgia, serif;
 }
 
 [data-theme='dark'] {
-  --bg-color: #050505;
-  --text-color: #f9fafb;
-  --card-bg: #111827;
-  --card-border: #374151;
-  --subtext-color: #9ca3af;
+  --bg-color: #0c0c0f;
+  --text-color: #f4f4f5;
+  --card-bg: #18181b;
+  --card-border: #27272a;
+  --subtext-color: #a1a1aa;
+  --accent-color: #fafafa;
 }
 
 /* =========================================
@@ -28,7 +39,9 @@ body {
   background-color: var(--bg-color) !important;
   color: var(--text-color) !important;
   transition: background-color 0.3s ease, color 0.3s ease;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .container {
@@ -49,13 +62,38 @@ body {
   margin-bottom: 40px;
 }
 
-.profile-pic {
+.profile-pic-container {
   width: 180px;
   height: 180px;
   border-radius: 12px;
-  object-fit: cover;
+  overflow: hidden;
+  position: relative;
   border: 2px solid var(--card-border);
 }
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================
+   Halftone Dot Texture & Linear Masks
+   ========================================= */
+.halftone-white {
+  background-image: radial-gradient(circle at center, #ffffff 1.1px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+[data-theme='dark'] .halftone-white {
+  background-image: radial-gradient(circle at center, var(--bg-color) 1.1px, transparent 1.5px);
+}
+
+.mask-up {
+  -webkit-mask-image: linear-gradient(to top, #000000, transparent 80%);
+  mask-image: linear-gradient(to top, #000000, transparent 80%);
+}
+
 
 .profile-info {
   display: flex;
@@ -545,3 +583,139 @@ p {
   font-size: 0.8rem;
   color: var(--subtext-color) !important; /* Mas malabo ng konti */
 }
+
+/* =========================================
+   16. VIEW TRANSITIONS & BACKDROP
+   ========================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.halftone-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.halftone-wide {
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at center, rgba(10, 10, 10, 0.08) 1.2px, transparent 1.6px);
+  background-size: 13px 13px;
+  mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, #000 0%, transparent 65%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, #000 0%, transparent 65%);
+}
+
+[data-theme='dark'] .halftone-wide {
+  background-image: radial-gradient(circle at center, rgba(244, 244, 245, 0.08) 1.2px, transparent 1.6px);
+}
+
+/* =========================================
+   17. 3D SPOTLIGHT CARD DECK
+   ========================================= */
+.deck {
+  position: relative;
+  height: 15rem;
+  overflow: visible;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.deck-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 17rem;
+  margin-left: -8.5rem;
+  transform-origin: center bottom;
+  transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .35s ease;
+  will-change: transform;
+  outline: none;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .deck-card {
+    width: 18rem;
+    margin-left: -9rem;
+  }
+}
+
+.deck-card.is-center {
+  transform: translateY(0) rotate(0deg) scale(1);
+  z-index: 30;
+  box-shadow: 0 20px 45px -15px rgba(10,10,10,.25);
+}
+
+.deck-card.is-left {
+  transform: translateX(-35%) translateY(10px) rotate(-6deg) scale(.9);
+  z-index: 10;
+  box-shadow: 0 12px 24px -14px rgba(10,10,10,.2);
+  cursor: pointer;
+}
+
+.deck-card.is-right {
+  transform: translateX(35%) translateY(10px) rotate(6deg) scale(.9);
+  z-index: 20;
+  box-shadow: 0 12px 24px -14px rgba(10,10,10,.2);
+  cursor: pointer;
+}
+
+/* Dim back cards */
+.deck-card.is-left::after,
+.deck-card.is-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background .35s ease;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .deck-card.is-left::after,
+[data-theme='dark'] .deck-card.is-right::after {
+  background: rgba(12, 12, 15, 0.4);
+}
+
+.deck-card.is-left:hover::after,
+.deck-card.is-right:hover::after {
+  background: transparent;
+}
+
+.deck-card.is-center:hover {
+  transform: translateY(-7px) scale(1.015);
+  box-shadow: 0 34px 65px -22px rgba(10,10,10,.34);
+}
+
+.deck-card.is-left:hover {
+  transform: translateX(-40%) translateY(2px) rotate(-4deg) scale(.94);
+  z-index: 25;
+}
+
+.deck-card.is-right:hover {
+  transform: translateX(40%) translateY(2px) rotate(4deg) scale(.94);
+  z-index: 25;
+}
+
+.deck-card:not(.is-center) a {
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.9); }
+}
+
+.pulse-dot {
+  animation: pulse 1.8s infinite ease-in-out;
+}
+
+
