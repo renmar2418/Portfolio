@@ -34,7 +34,8 @@ Education:
 - TVL - ICT Strand: Kasiglahan Senior High School (Graduated 2024)
 
 Projects:
-- AI-Powered Bento Portfolio: Interactive full-stack portfolio featuring circular View Transitions, a 3D spotlight deck, and a live streaming LLM assistant. (React + Vite + AI)
+- AI-Powered Bento Portfolio (Live: https://gombio-renmar.vercel.app/): Interactive full-stack portfolio featuring circular View Transitions, a 3D spotlight deck, and a live streaming LLM assistant. (React + Vite + AI)
+- Local Business + AI FAQ Demo (Live: https://gombio-renmar.vercel.app/demo/): Dual-niche showcase for Cafes/Study Hubs & Dental Clinics with an instant 24/7 Taglish/English AI FAQ receptionist and booking form.
 - Streaming LLM API Backend: Python/Flask microservice streaming real-time LLM completions with custom persona grounding. (Python + Flask + Groq)
 - Peak-Cut Content Clipper: Multi-platform short-form clipping workflow for Facebook, YouTube Shorts, TikTok, Threads, and Instagram Reels.
 - Dynamic Quiz Application: Interactive timed student quiz system with instant scoring. (jQuery + CSS)

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizal Local Business + AI Assistant Demo | Built by Renmar Gombio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mode="cafe">
+  <!-- Renmar Client Demo Switcher Banner -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-brand">
+        <span class="live-dot"></span>
+        <span>Live Demo by <strong>Renmar Gombio</strong></span>
+      </div>
+      <div class="mode-switcher" role="group" aria-label="Switch Demo Niche">
+        <button class="mode-btn active" data-mode="cafe">☕ Café / Study Hub</button>
+        <button class="mode-btn" data-mode="clinic">🦷 Dental Clinic</button>
+      </div>
+      <a href="https://calendly.com/gombiorenmar998/15-minute-meeting" target="_blank" rel="noopener noreferrer" class="hire-pill">
+        Want this for your business? →
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="logo" id="biz-name">Kape Montalban</div>
+      <nav class="nav-links">
+        <a href="#offerings" id="nav-offerings">Menu</a>
+        <a href="#features">Why Us</a>
+        <a href="#visit">Location &amp; Hours</a>
+        <a href="#inquire" class="btn btn-sm btn-primary" id="nav-cta">Reserve a Seat</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" id="hero-eyebrow">Rodriguez (Montalban), Rizal • Open Daily</span>
+        <h1 id="hero-title">Specialty Coffee, Fast Wi-Fi &amp; Quiet Study Seats.</h1>
+        <p class="hero-desc" id="hero-desc">
+          Crafted espresso, affordable student-friendly drinks, and reliable power outlets — plus instant 24/7 answers through our built-in AI assistant.
+        </p>
+        <div class="hero-actions">
+          <a href="#inquire" class="btn btn-primary" id="hero-cta-1">Reserve / Order Now</a>
+          <button type="button" class="btn btn-outline" id="open-ai-hero">💬 Ask AI About Prices &amp; Hours</button>
+        </div>
+        <div class="trust-row" id="trust-row"></div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span class="status-badge" id="card-status">● Open Today: 8:00 AM – 10:00 PM</span>
+          <span class="mono-tag" id="card-tag">Instant AI Replies</span>
+        </div>
+        <h3 id="card-heading">Customer Favorites</h3>
+        <div class="quick-list" id="hero-quick-list"></div>
+        <div class="card-foot">
+          <span id="card-foot-note">Questions about prices or booking? Tap the AI chat below.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offerings / Menu / Services -->
+  <section class="section" id="offerings">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" id="off-eyebrow">Transparent PHP Pricing</span>
+          <h2 id="off-title">Menu &amp; Study Packages</h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="open-ai-menu">Ask AI for recommendations</button>
+      </div>
+      <div class="cards-grid" id="offerings-grid"></div>
+    </div>
+  </section>
+
+  <!-- Why Us / Features -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Built for Speed &amp; Conversion</span>
+          <h2 id="feat-title">Why Customers Love Visiting Us</h2>
+        </div>
+      </div>
+      <div class="feat-grid" id="features-grid"></div>
+    </div>
+  </section>
+
+  <!-- Location + Inquiry Form -->
+  <section class="section" id="visit">
+    <div class="container visit-grid">
+      <div class="info-card">
+        <span class="eyebrow">Find Us Easily</span>
+        <h2 id="visit-title">Visit Us in Rizal</h2>
+        <div class="info-rows" id="visit-rows"></div>
+      </div>
+
+      <div class="form-card" id="inquire">
+        <span class="eyebrow">Zero Waiting in Messenger</span>
+        <h2 id="form-title">Quick Reservation / Inquiry</h2>
+        <form id="inquiry-form" class="inq-form">
+          <label>
+            <span>Your Name</span>
+            <input type="text" id="inq-name" required placeholder="e.g., Juan Dela Cruz" />
+          </label>
+          <label>
+            <span>Mobile / Messenger</span>
+            <input type="text" id="inq-contact" required placeholder="09XX XXX XXXX or FB Name" />
+          </label>
+          <label>
+            <span id="inq-select-label">What would you like to book?</span>
+            <select id="inq-service"></select>
+          </label>
+          <label>
+            <span>Preferred Date &amp; Time / Notes</span>
+            <textarea id="inq-notes" rows="3" placeholder="Tomorrow 2:00 PM, 2 pax..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Send Instant Inquiry</button>
+          <div class="form-status" id="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="foot-biz">Kape Montalban</strong> — Interactive Client Demo
+      </div>
+      <div class="footer-credit">
+        Website &amp; AI Assistant built by <a href="mailto:gombiorenmar998@gmail.com">Renmar Gombio</a> •
+        <a href="https://calendly.com/gombiorenmar998/15-minute-meeting" target="_blank" rel="noopener noreferrer">Book a 15-Min Call</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating 24/7 AI FAQ Assistant Widget -->
+  <div class="ai-widget">
+    <div class="ai-panel" id="ai-panel" aria-hidden="true">
+      <div class="ai-panel-head">
+        <div>
+          <div class="ai-panel-title" id="ai-title">Kape Montalban AI Helper</div>
+          <div class="ai-panel-sub"><span class="live-dot"></span> Replies instantly 24/7 (English &amp; Taglish)</div>
+        </div>
+        <button type="button" class="ai-close" id="ai-close" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="ai-messages" id="ai-messages"></div>
+      <div class="ai-quick-chips" id="ai-chips"></div>
+      <form class="ai-form" id="ai-form">
+        <input type="text" id="ai-input" placeholder="Ask about prices, hours, Wi-Fi, booking..." autocomplete="off" />
+        <button type="submit" class="ai-send">Send</button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-fab" id="ai-fab">
+      <span class="ai-fab-dot"></span>
+      <span id="ai-fab-label">Ask AI FAQ</span>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

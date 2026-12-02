@@ -23,8 +23,14 @@ function App() {
     {
       title: "AI-Powered Bento Portfolio",
       desc: "Interactive full-stack portfolio featuring circular View Transitions, a 3D spotlight deck, and a live streaming LLM assistant.",
-      link: "https://github.com/renmar2418/Portfolio",
-      pill: "React + Vite + AI"
+      link: "https://gombio-renmar.vercel.app/",
+      pill: "Live • React + AI"
+    },
+    {
+      title: "Local Business + AI FAQ Demo",
+      desc: "Dual-niche client showcase (Café/Study Hub & Dental Clinic) with a 24/7 Taglish/English AI FAQ receptionist and instant booking.",
+      link: "/demo/",
+      pill: "Live Demo • Try AI"
     },
     {
       title: "Streaming LLM API Backend",
