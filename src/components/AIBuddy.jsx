@@ -110,57 +110,64 @@ export default function AIBuddy() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  const handleSubmit = async (e) => {
-    if (e) e.preventDefault();
-    if (isBusy || !inputValue.trim()) return;
+  const quickPrompts = [
+    "What freelance services do you offer?",
+    "Show me your best projects",
+    "How can I hire Renmar?",
+    "/trace"
+  ];
 
-    const query = inputValue.trim();
+  const runQuery = async (rawQuery) => {
+    const query = rawQuery.trim();
+    if (isBusy || !query) return;
+
     setIsBusy(true);
     setInputValue("");
+    setTypedText("");
     setBubbleText(query);
     setShowBubble(true);
+    setChatResponse("");
 
-    if (!hasShownDiagnostic) {
+    // Easter egg: only run the browser diagnostic sequence when visitor explicitly enters /trace
+    if (query.toLowerCase() === '/trace') {
       const dataPromise = collectData();
 
-      await animateTitle("thinking...", true);
-      await sleep(1500);
-
-      await animateTitle("analyzing...", true);
-      await sleep(1500);
+      await animateTitle("running diagnostic...", true);
+      await sleep(900);
 
       const data = await dataPromise;
       const loc = [data.city, data.region, data.country].filter(Boolean).join(', ');
 
       const steps = [
-        "before i answer...",
-        `here is what your browser shared the moment you opened this site`,
-        loc ? `you are currently in ${loc}` : null,
-        data.ip ? `your public ip address is ${data.ip}` : null,
-        data.isp ? `connected through ${data.isp}` : null,
-        `you are on a ${data.os} device with ${data.cores} processor cores`,
-        `browsing with ${data.browser} set to ${data.lang}`,
-        `your timezone is ${data.tz} and it's currently ${data.time}`,
-        "none of this needed your permission.",
-        "so be mindful of what you click and who you trust online.",
-        "now, as for your question..."
+        "easter egg unlocked: /trace",
+        "here is what a browser shares on any webpage:",
+        loc ? `approx location: ${loc}` : null,
+        data.ip ? `public ip: ${data.ip}` : null,
+        data.isp ? `network: ${data.isp}` : null,
+        `device: ${data.os} (${data.cores} cores) • ${data.browser}`,
+        `timezone: ${data.tz} • local time: ${data.time}`,
+        "pretty cool, right? ask me anything about renmar's work!"
       ].filter(Boolean);
 
       for (const step of steps) {
         await animateTitle(step, false);
-        await sleep(2200);
+        await sleep(1600);
       }
+
+      setChatResponse(`**Trace complete.** Built as a fun developer easter egg.\n\nWant to build a fast website or custom AI widget for your business? Email **gombiorenmar998@gmail.com** or [book a 15-minute call](https://calendly.com/gombiorenmar998/15-minute-meeting).`);
       setHasShownDiagnostic(true);
+      setIsBusy(false);
+      return;
     }
 
-    // Call actual Flask Gemini stream backend
+    // Call Flask LLM stream backend immediately for real visitors & clients
     await animateTitle("streaming response...", true);
     setIsLoading(true);
 
     try {
       const backendUrl = import.meta.env.PROD
-        ? "https://portfolio-backend-plsj.onrender.com/api/chat" // Your live Render API URL
-        : "http://localhost:8080/api/chat";          // Local dev server URL
+        ? "https://portfolio-backend-plsj.onrender.com/api/chat"
+        : "http://localhost:8080/api/chat";
 
       const response = await fetch(backendUrl, {
         method: "POST",
@@ -194,15 +201,19 @@ export default function AIBuddy() {
       setIsLoading(false);
       setIsShimmer(false);
       setIsBusy(false);
-      
-      if (import.meta.env.PROD) {
-        setChatResponse(`⚠️ **Production Connection Error**: Could not connect to the live AI backend.\n\n*   **Reason**: ${err.message}\n*   **Solution**: Make sure you have deployed your Flask backend to Render and replaced the placeholder URL in [AIBuddy.jsx](file:///D:/PROJECTS%20NI%20RENMAURRRRRRRRRRRRRRRR/Side%20projects/High%20Interest/Portfolio%20ni%20renmar%20-%20Updated%20with%20backend%20and%20Gemini%20AI%20Integration/src/components/AIBuddy.jsx) with your live URL.`);
-      } else {
-        setChatResponse(`⚠️ **Local Server Error**: Could not connect to the local AI backend.\n\n*   **Reason**: ${err.message}\n*   **Solution**: Make sure your local Python server is running at \`http://localhost:8080\` using the command: \`python server/app.py\`.`);
-      }
+      setTitleText("assistant is waking up...");
+
+      setChatResponse(
+        `The live AI server is currently waking up from sleep mode. Try sending your question again in a few seconds — or reach Renmar directly:\n\n- **Email:** gombiorenmar998@gmail.com\n- **Book a 15-min call:** [Calendly](https://calendly.com/gombiorenmar998/15-minute-meeting)`
+      );
     }
 
     setIsBusy(false);
+  };
+
+  const handleSubmit = async (e) => {
+    if (e) e.preventDefault();
+    await runQuery(inputValue);
   };
 
   const handleInputChange = (e) => {
@@ -249,23 +260,40 @@ export default function AIBuddy() {
             )}
 
             {!chatResponse && !isLoading && !isBusy && (
-              <form onSubmit={handleSubmit} className="ask-field-wrapper">
-                <div className="ask-field">
-                  <span>{typedText || "type your question..."}</span>
-                  <span className="ask-caret"></span>
+              <>
+                <form onSubmit={handleSubmit} className="ask-field-wrapper">
+                  <div className="ask-field">
+                    <span>{typedText || "type your question..."}</span>
+                    <span className="ask-caret"></span>
+                  </div>
+                  <input
+                    ref={inputRef}
+                    id="askInput"
+                    className="ask-hidden-input"
+                    type="text"
+                    value={inputValue}
+                    onChange={handleInputChange}
+                    autoComplete="off"
+                    disabled={isBusy}
+                    placeholder="type your question..."
+                  />
+                </form>
+                <div className="ask-chips">
+                  {quickPrompts.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      className="ask-chip"
+                      onClick={(ev) => {
+                        ev.stopPropagation();
+                        runQuery(q);
+                      }}
+                    >
+                      {q}
+                    </button>
+                  ))}
                 </div>
-                <input
-                  ref={inputRef}
-                  id="askInput"
-                  className="ask-hidden-input"
-                  type="text"
-                  value={inputValue}
-                  onChange={handleInputChange}
-                  autoComplete="off"
-                  disabled={isBusy}
-                  placeholder="type your question..."
-                />
-              </form>
+              </>
             )}
 
             {isBusy && !chatResponse && (

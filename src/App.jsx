@@ -20,14 +20,61 @@ function App() {
 
   // --- DATA NG PROJECTS ---
   const projectsList = [
-    { title: "AI-Powered Bento Portfolio", desc: "Interactive developer portfolio using custom HSL layout, circular View Transition switching, and 3D card layout.", link: "#", pill: "React + Vite" },
-    { title: "Streaming LLM API Backend", desc: "Lightweight Python service integrating Llama-3 text stream completions chunk-by-chunk to the React app overlay.", link: "#", pill: "Python + Flask + Groq" },
-    { title: "Dynamic Quiz Application", desc: "Sleek student quiz system displaying questions dynamically with timing features and custom layout scoring.", link: "https://socratesmark.xyz/present/itelect/dynamic-quiz-app/", pill: "JQuery + CSS" },
-    { title: "JavaScript Memory Game", desc: "Interactive game engine focusing on state tracking and rapid card flips using vanilla JS animations.", link: "https://simplememorygame4evry1.netlify.app/", pill: "JavaScript" }
+    {
+      title: "AI-Powered Bento Portfolio",
+      desc: "Interactive full-stack portfolio featuring circular View Transitions, a 3D spotlight deck, and a live streaming LLM assistant.",
+      link: "https://github.com/renmar2418/Portfolio",
+      pill: "React + Vite + AI"
+    },
+    {
+      title: "Streaming LLM API Backend",
+      desc: "Production Python/Flask microservice streaming real-time LLM completions chunk-by-chunk with custom persona grounding.",
+      link: "https://github.com/renmar2418/Portfolio",
+      pill: "Python + Flask + LLM"
+    },
+    {
+      title: "Peak-Cut Content Clipper",
+      desc: "Multi-platform short-form clipping workflow built for Facebook, YouTube Shorts, TikTok, Threads, and Instagram Reels.",
+      link: "https://github.com/renmar2418",
+      pill: "Video Workflow + Automation"
+    },
+    {
+      title: "Dynamic Quiz Application",
+      desc: "Interactive student quiz system displaying timed questions dynamically with instant scoring and responsive UI.",
+      link: "https://socratesmark.xyz/present/itelect/dynamic-quiz-app/",
+      pill: "Live Demo • jQuery"
+    },
+    {
+      title: "JavaScript Memory Game",
+      desc: "Interactive browser game focusing on state tracking, move efficiency, and crisp vanilla JS card animations.",
+      link: "https://simplememorygame4evry1.netlify.app/",
+      pill: "Live Demo • JS"
+    }
+  ];
+
+  // --- FREELANCE SERVICES ---
+  const servicesList = [
+    {
+      title: "Landing Pages & Business Websites",
+      desc: "Fast, mobile-first sites built with React/Vite designed to turn visitors into inquiries.",
+      tag: "Web Dev"
+    },
+    {
+      title: "AI Chat & Automation Widgets",
+      desc: "Custom 24/7 AI FAQ & lead-capture assistants connected to your business data.",
+      tag: "AI Integration"
+    },
+    {
+      title: "Creator Site + Short-Form Clips",
+      desc: "Clean link-in-bio/portfolio pages paired with vertical clips via Peak-Cut.",
+      tag: "Creators"
+    }
   ];
 
   // --- DATA NG CERTIFICATIONS ---
   const certsList = [
+    { title: "Hour of Code Campaign", org: "AI ASEAN Ready / ASEAN Foundation", link: "https://drive.google.com/file/d/1TI64w2X7g7KQmxO4RJ4KDIfz7TC2w_Yz/view?usp=sharing" },
+    { title: "The Hour of A.I", org: "Studio Code.org", link: "https://studio.code.org/print_certificates/eyJuYW1lIjoiUmVubWFyIEdvbWJpbyIsImNvdXJzZSI6ImRhbmNlLWFpLTIwMjMiLCJkb25vciI6bnVsbH0" },
     { title: "Javascript For Beginners", org: "SimpliLearn", link: "https://certificates.simplicdn.net/share/9578402_92779661765614011854.pdf" },
     { title: "Introduction in CSS", org: "SimpliLearn", link: "https://certificates.simplicdn.net/share/9296171_92779661761996689273.pdf"},
     { title: "Introduction to HTML", org: "SimpliLearn", link: "https://certificates.simplicdn.net/share/9287550_92779661761902137280.pdf" }
@@ -131,15 +178,14 @@ function App() {
              <path d="M22.5 12.5C22.5 12.9806 22.3622 13.4425 22.0964 13.8447C22.0742 13.8784 22.0506 13.911 22.0256 13.9423L20.2798 16.1246C20.0163 16.454 19.9576 16.9036 20.1251 17.2917L20.9169 19.1259C21.1466 19.6581 20.9856 20.2778 20.5282 20.6211C20.1557 20.9006 19.6732 21.0125 19.2152 20.9256L16.4851 20.4079C16.0759 20.3303 15.6521 20.4883 15.3856 20.8174L13.8569 22.7056C13.5186 23.1234 13.0139 23.3642 12.4771 23.3642C11.9403 23.3642 11.4356 23.1234 11.0973 22.7056L9.56863 20.8174C9.30206 20.4883 8.87829 20.3303 8.46911 20.4079L5.73898 20.9256C5.281 21.0125 4.79853 20.9006 4.42598 20.6211C3.96863 20.2778 3.8076 19.6581 4.03732 19.1259L4.82909 17.2917C4.99661 16.9036 4.93792 16.454 4.67444 16.1246L2.9286 13.9423C2.90356 13.911 2.88001 13.8784 2.85782 13.8447C2.59201 13.4425 2.45421 12.9806 2.45421 12.5C2.45421 12.0194 2.59201 11.5575 2.85782 11.1553C2.88001 11.1216 2.90356 11.089 2.9286 11.0577L4.67444 8.87539C4.93792 8.54602 4.99661 8.09639 4.82909 7.70834L4.03732 5.87413C3.8076 5.34192 3.96863 4.72225 4.42598 4.37889C4.79853 4.09942 5.281 3.98747 5.73898 4.07436L8.46911 4.59207C8.87829 4.66967 9.30206 4.5117 9.56863 4.18256L11.0973 2.29443C11.4356 1.87661 11.9403 1.63583 12.4771 1.63583C13.0139 1.63583 13.5186 1.87661 13.8569 2.29443L15.3856 4.18256C15.6521 4.5117 16.0759 4.66967 16.4851 4.59207L19.2152 4.07436C19.6732 3.98747 20.1557 4.09942 20.5282 4.37889C20.9856 4.72225 21.1466 5.34192 20.9169 5.87413L20.1251 7.70834C19.9576 8.09639 20.0163 8.54602 20.2798 8.87539L22.0256 11.0577C22.0506 11.089 22.0742 11.1216 22.0964 11.1553C22.3622 11.5575 22.5 12.0194 22.5 12.5ZM10.5607 17.5607L17.5607 10.5607C18.1464 9.97487 18.1464 9.02513 17.5607 8.43934C16.9749 7.85355 16.0251 7.85355 15.4393 8.43934L10.5607 13.318L9.56066 12.318C8.97487 11.7322 8.02513 11.7322 7.43934 12.318C6.85355 12.9038 6.85355 13.8536 7.43934 14.4393L9.5 16.5C9.79289 16.7929 10.1768 16.9393 10.5607 17.5607Z" />
             </svg>
           </h1>
-          <p className="role-text">BSIT Student | Aspiring Full-Stack Developer and Cloud Engineer</p>
+          <p className="role-text">Web Developer &amp; AI Builder | BSIT Student (Aspiring Cloud Engineer)</p>
           <div className="presence-widget" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '15px', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--subtext-color)' }}>
             <span className="pulse-dot" style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block', boxShadow: '0 0 8px #22c55e' }}></span>
-            <span>1 developer viewing this portfolio now</span>
+            <span>Available for Freelance Projects • Rizal, PH</span>
           </div>
           <div className="action-buttons">
-            
-            <button className="btn">✉ Send Email</button>
-            <button className="btn btn-primary"> Schedule a Call</button>
+            <a href="mailto:gombiorenmar998@gmail.com?subject=Project%20Inquiry" className="btn" style={{ textDecoration: 'none' }}>✉ Send Email</a>
+            <a href="https://calendly.com/gombiorenmar998/15-minute-meeting" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ textDecoration: 'none' }}>Schedule a Call</a>
           </div>
         </div>
       </div>
@@ -165,24 +211,42 @@ function App() {
           </div>
 
           <div className="card">
+            <h2>
+              <svg width="24" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+              </svg>&nbsp;Services &amp; Freelance</h2>
+            <div className="services-grid">
+              {servicesList.map((service, idx) => (
+                <div className="service-item" key={idx}>
+                  <span className="service-tag">{service.tag}</span>
+                  <h4>{service.title}</h4>
+                  <p>{service.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
             <h2> 
               <svg width="24" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                 <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
              </svg>&nbsp;Skills</h2>
             <strong className="year" style={{float:'none', display:'inline-block', marginBottom:'2px'}}>Tech Stack</strong>
             <div className="tags">
-              <span className="tag">HTML/CSS</span>
+              <span className="tag">React &amp; Vite</span>
               <span className="tag">JavaScript</span>
-              <span className="tag">React</span>
-              <span className="tag">Python</span>
+              <span className="tag">HTML/CSS</span>
+              <span className="tag">Python &amp; Flask</span>
+              <span className="tag">AI / LLM APIs</span>
               <span className="tag">PHP</span>
+              <span className="tag">Cloud Foundations</span>
             </div>
             <br />
             <strong className="year" style={{float:'none', display:'inline-block', marginBottom:'2px'}}>Soft Skills</strong>
             <div className="tags">
               <span className="tag">Problem Solving</span>
+              <span className="tag">Fast Turnaround</span>
               <span className="tag">Communication</span>
-              <span className="tag">Friendly</span>
               <span className="tag">Leadership</span>
             </div>
           </div>
@@ -274,7 +338,7 @@ function App() {
             <div className="unified-grid" style={{marginTop:'2px', gridTemplateColumns: '1fr'}}>
               
               {/* BOX 1: EMAIL (Clickable) */}
-              <a href="mailto:gomborenmar998@gmail.com" className="unified-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <a href="mailto:gombiorenmar998@gmail.com?subject=Project%20Inquiry" className="unified-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
                 <div style={{display:'flex', alignItems:'center', gap:'10px', marginBottom:'10px', justifyContent: 'center'}}>
                   <h3 style={{margin:0, fontSize:'1.2rem'}}>
                     <svg width="30" height="19" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -283,10 +347,10 @@ function App() {
                     &nbsp;Email Me</h3>
                 </div>
                 <p style={{margin:'0 0 15px 0', fontSize:'0.85rem', color:'var(--text-color)', lineHeight:'1.4'}}>
-                  Open for collaborations and work opportunities.
+                  Open for freelance web builds, AI widgets, and collaborations.
                 </p>
                 <div style={{fontWeight:'700', fontSize:'0.95rem', wordBreak:'break-all'}}>
-                  gomborenmar998@gmail.com
+                  gombiorenmar998@gmail.com
                 </div>
               </a>
             </div>
@@ -325,7 +389,7 @@ function App() {
             <b style={{fontSize: '0.9rem', lineHeight: '1.5', color: 'var(--subtext-color)'}}>
               "Through this course, I learned that technology is a tool for solving human problems. My journey in coding has taught me resilience—debugging errors teaches patience, and deploying projects builds confidence."
               <br/><br/>
-              <strong>Future Plan:</strong> To become a Certified Web Developer.
+              <strong>Future Plan:</strong> Build high-impact web &amp; AI systems while evolving into a Cloud Engineer.
             </b>
           </div>
           {/* --- SOCIAL LINKS CARD --- */}
